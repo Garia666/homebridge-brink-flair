@@ -1,7 +1,13 @@
 # Changelog
 
-## 1.1.4
-- Home app now shows the sensor names from the settings (outdoor air, supply air, filter, fault) instead of the tile name (#2).
+## 1.2.0
+- Home app now shows the sensor names from the settings instead of the tile name (#2).
+- Filter alert sensor is now called "WTW filter vervangen" and re-notifies once a day (default 09:00) until the filter is replaced.
+- Fault sensor name says whether the fault is blocking or non-blocking.
+- Level picker: holiday, party and night ventilation modes.
+- New sensors: bypass valve and pre-heater.
+- CO2 and humidity sensors appear automatically when connected to the unit; optional boost to level 3 on high CO2.
+- README: how to use notifications.
 
 ## 1.1.3
 - Package metadata update; no functional changes.

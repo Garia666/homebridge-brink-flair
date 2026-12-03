@@ -8,24 +8,193 @@
   "schema": {
     "type": "object",
     "properties": {
-      "name": { "title": "Fan tile name", "description": "Main tile: off = automatic, 25/50/75/100% = level 0/1/2/3.", "type": "string", "default": "WTW" },
-      "pollSeconds": { "title": "Refresh interval (seconds)", "description": "How often values are read from Brink Home. Minimum 30.", "type": "integer", "default": 60, "minimum": 30 },
-      "fan": { "title": "Show fan tile", "description": "Fan tile with a speed slider. Turn off if you control the unit with the level picker only: the tile then becomes a temperature tile (with filter and alerts) that shows the temperature on the tile itself.", "type": "boolean", "default": true },
-      "picker": { "title": "Show level picker tile", "description": "Extra tile with named levels, like the inputs of a TV. Add it separately in the Home app with the bridge setup code.", "type": "boolean", "default": true },
-      "pickerName": { "title": "Level picker tile name", "type": "string", "default": "WTW stand" },
-      "autoName": { "title": "Picker: automatic mode", "description": "The unit controls the level itself.", "type": "string", "default": "Automatisch" },
-      "level0Name": { "title": "Picker: level 0", "description": "Lowest level (away).", "type": "string", "default": "Afwezig" },
-      "level1Name": { "title": "Picker: level 1", "description": "Low.", "type": "string", "default": "Laag" },
-      "level2Name": { "title": "Picker: level 2", "description": "Normal.", "type": "string", "default": "Normaal" },
-      "level3Name": { "title": "Picker: level 3", "description": "Highest level (boost, e.g. when showering).", "type": "string", "default": "Hoog" },
-      "tempTileName": { "title": "Temperature tile name", "description": "Name of the tile when the fan tile is off.", "type": "string", "default": "WTW temperatuur" },
-      "freshAirName": { "title": "Fresh air temperature sensor name", "description": "Outside air entering the unit.", "type": "string", "default": "WTW buitenlucht" },
-      "supplyAirName": { "title": "Supply air temperature sensor name", "description": "Air blown into the house after heat recovery.", "type": "string", "default": "WTW toevoerlucht" },
-      "filterName": { "title": "Filter status name", "description": "Filter indication shown on the fan tile.", "type": "string", "default": "Filter" },
-      "alertSensors": { "title": "Alert sensors for notifications", "description": "Contact sensors that open when the filter needs replacing or the unit reports a fault. Turn on notifications for them in the Home app.", "type": "boolean", "default": true },
-      "filterAlertName": { "title": "Filter alert sensor name", "description": "Opens when the filter needs replacing.", "type": "string", "default": "WTW filter" },
-      "debug": { "title": "Debug logging", "description": "Log every Brink Home request, the values read and the values written. Turn on when reporting an issue. Passwords and tokens are never logged.", "type": "boolean", "default": false },
-      "faultAlertName": { "title": "Fault alert sensor name", "description": "Opens when the unit reports a fault.", "type": "string", "default": "WTW storing" }
+      "name": {
+        "title": "Fan tile name",
+        "description": "Main tile: off = automatic, 25/50/75/100% = level 0/1/2/3.",
+        "type": "string",
+        "default": "WTW"
+      },
+      "pollSeconds": {
+        "title": "Refresh interval (seconds)",
+        "description": "How often values are read from Brink Home. Minimum 30.",
+        "type": "integer",
+        "default": 60,
+        "minimum": 30
+      },
+      "fan": {
+        "title": "Show fan tile",
+        "description": "Fan tile with a speed slider. Turn off if you control the unit with the level picker only: the tile then becomes a temperature tile (with filter and alerts) that shows the temperature on the tile itself.",
+        "type": "boolean",
+        "default": true
+      },
+      "picker": {
+        "title": "Show level picker tile",
+        "description": "Extra tile with named levels, like the inputs of a TV. Add it separately in the Home app with the bridge setup code.",
+        "type": "boolean",
+        "default": true
+      },
+      "pickerName": {
+        "title": "Level picker tile name",
+        "type": "string",
+        "default": "WTW stand"
+      },
+      "autoName": {
+        "title": "Picker: automatic mode",
+        "description": "The unit controls the level itself.",
+        "type": "string",
+        "default": "Automatisch"
+      },
+      "level0Name": {
+        "title": "Picker: level 0",
+        "description": "Lowest level (away).",
+        "type": "string",
+        "default": "Afwezig"
+      },
+      "level1Name": {
+        "title": "Picker: level 1",
+        "description": "Low.",
+        "type": "string",
+        "default": "Laag"
+      },
+      "level2Name": {
+        "title": "Picker: level 2",
+        "description": "Normal.",
+        "type": "string",
+        "default": "Normaal"
+      },
+      "level3Name": {
+        "title": "Picker: level 3",
+        "description": "Highest level (boost, e.g. when showering).",
+        "type": "string",
+        "default": "Hoog"
+      },
+      "holidayName": {
+        "title": "Picker: holiday mode",
+        "type": "string",
+        "default": "Vakantie"
+      },
+      "partyName": {
+        "title": "Picker: party mode",
+        "description": "Uses the party duration set on the unit.",
+        "type": "string",
+        "default": "Party"
+      },
+      "nightName": {
+        "title": "Picker: night ventilation",
+        "type": "string",
+        "default": "Nachtventilatie"
+      },
+      "tempTileName": {
+        "title": "Temperature tile name",
+        "description": "Name of the tile when the fan tile is off.",
+        "type": "string",
+        "default": "WTW temperatuur"
+      },
+      "freshAirName": {
+        "title": "Fresh air temperature sensor name",
+        "description": "Outside air entering the unit.",
+        "type": "string",
+        "default": "WTW buitenlucht"
+      },
+      "supplyAirName": {
+        "title": "Supply air temperature sensor name",
+        "description": "Air blown into the house after heat recovery.",
+        "type": "string",
+        "default": "WTW toevoerlucht"
+      },
+      "filterName": {
+        "title": "Filter status name",
+        "description": "Filter indication shown on the fan tile.",
+        "type": "string",
+        "default": "Filter"
+      },
+      "alertSensors": {
+        "title": "Alert sensors for notifications",
+        "description": "Contact sensors that open when the filter needs replacing or the unit reports a fault. Turn on notifications for them in the Home app.",
+        "type": "boolean",
+        "default": true
+      },
+      "filterAlertName": {
+        "title": "Filter alert sensor name",
+        "description": "Opens when the filter needs replacing.",
+        "type": "string",
+        "default": "WTW filter vervangen"
+      },
+      "debug": {
+        "title": "Debug logging",
+        "description": "Log every Brink Home request, the values read and the values written. Turn on when reporting an issue. Passwords and tokens are never logged.",
+        "type": "boolean",
+        "default": false
+      },
+      "faultAlertName": {
+        "title": "Fault alert sensor name",
+        "description": "Opens when the unit reports a fault.",
+        "type": "string",
+        "default": "WTW storing"
+      },
+      "filterReminderHour": {
+        "title": "Daily filter reminder (hour)",
+        "description": "While the filter needs replacing, the filter alert sensor closes and opens again once a day at this hour, so the Home app notifies you again. -1 = no reminder.",
+        "type": "integer",
+        "default": 9,
+        "minimum": -1,
+        "maximum": 23
+      },
+      "faultBlockingSuffix": {
+        "title": "Fault name suffix: blocking",
+        "description": "Added to the fault sensor name during a blocking fault, so the notification says which kind it is. Brink Home gives no error code.",
+        "type": "string",
+        "default": "(blokkerend)"
+      },
+      "faultNonBlockingSuffix": {
+        "title": "Fault name suffix: non-blocking",
+        "type": "string",
+        "default": "(niet blokkerend)"
+      },
+      "bypassName": {
+        "title": "Bypass sensor name",
+        "description": "Contact sensor that is open while the bypass valve is open.",
+        "type": "string",
+        "default": "WTW bypass"
+      },
+      "preheaterName": {
+        "title": "Preheater sensor name",
+        "description": "Contact sensor that is open while the preheater is on.",
+        "type": "string",
+        "default": "WTW voorverwarming"
+      },
+      "humidityName": {
+        "title": "Humidity sensor name",
+        "description": "Appears automatically when the unit reports humidity.",
+        "type": "string",
+        "default": "WTW vochtigheid"
+      },
+      "co2Name": {
+        "title": "CO2 sensor name",
+        "description": "Appears automatically for every eBus CO2 sensor connected to the unit.",
+        "type": "string",
+        "default": "WTW CO2"
+      },
+      "co2Boost": {
+        "title": "Boost on high CO2",
+        "description": "In automatic mode, switch to level 3 when CO2 rises above the upper limit, and back to automatic below the lower limit (unless you changed the level yourself). Needs a CO2 sensor on the unit.",
+        "type": "boolean",
+        "default": true
+      },
+      "co2High": {
+        "title": "CO2 upper limit (ppm)",
+        "type": "integer",
+        "default": 1000,
+        "minimum": 400,
+        "maximum": 5000
+      },
+      "co2Low": {
+        "title": "CO2 lower limit (ppm)",
+        "type": "integer",
+        "default": 800,
+        "minimum": 400,
+        "maximum": 5000
+      }
     }
   },
   "layout": [
@@ -36,13 +205,50 @@
       "type": "fieldset",
       "title": "Level picker (like TV inputs)",
       "expandable": true,
-      "items": ["fan", "picker", "pickerName", "autoName", "level0Name", "level1Name", "level2Name", "level3Name"]
+      "items": [
+        "fan",
+        "picker",
+        "pickerName",
+        "autoName",
+        "level0Name",
+        "level1Name",
+        "level2Name",
+        "level3Name",
+        "holidayName",
+        "partyName",
+        "nightName"
+      ]
     },
     {
       "type": "fieldset",
       "title": "Sensors",
       "expandable": true,
-      "items": ["tempTileName", "freshAirName", "supplyAirName", "filterName", "alertSensors", "filterAlertName", "faultAlertName"]
+      "items": [
+        "tempTileName",
+        "freshAirName",
+        "supplyAirName",
+        "filterName",
+        "alertSensors",
+        "filterAlertName",
+        "filterReminderHour",
+        "faultAlertName",
+        "faultBlockingSuffix",
+        "faultNonBlockingSuffix",
+        "bypassName",
+        "preheaterName",
+        "humidityName",
+        "co2Name"
+      ]
+    },
+    {
+      "type": "fieldset",
+      "title": "CO2",
+      "expandable": true,
+      "items": [
+        "co2Boost",
+        "co2High",
+        "co2Low"
+      ]
     }
   ]
 }

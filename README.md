@@ -17,11 +17,14 @@ Tested on a **Flair 400**. Other units that work with Brink Home are expected to
 | Tile | What it does |
 |---|---|
 | **WTW** (fan) | Off = **automatic** (the unit controls itself). 25 / 50 / 75 / 100 % = **level 0 / 1 / 2 / 3** (manual). |
-| **WTW stand** (level picker) | Pick a level by name, like the inputs of a TV: Automatisch, Afwezig, Laag, Normaal, Hoog. **Separate accessory: add it in the Home app yourself** (see below). |
-| **Filter** | Filter indication on the fan tile. |
-| **WTW filter** (contact sensor) | Opens when the filter needs replacing. Turn on notifications to get a push message. |
-| **WTW storing** (contact sensor) | Opens when the unit reports a fault. |
+| **WTW stand** (level picker) | Pick a level or mode by name, like the inputs of a TV: Automatisch, Afwezig, Laag, Normaal, Hoog, Vakantie (holiday), Party, Nachtventilatie (night ventilation). **Separate accessory: add it in the Home app yourself** (see below). |
+| **Filter** | Filter indication on the tile. |
+| **WTW filter vervangen** (contact sensor) | Opens when the filter needs replacing, with a daily reminder (see [Notifications](#notifications)). |
+| **WTW storing** (contact sensor) | Opens when the unit reports a fault; the name then says whether it is blocking. |
 | **WTW buitenlucht / toevoerlucht** | Fresh air and supply air temperature. |
+| **WTW bypass** (contact sensor) | Open while the bypass valve is open. |
+| **WTW voorverwarming** (contact sensor) | Open while the pre-heater is on. |
+| **WTW CO2** / **WTW vochtigheid** | Appear automatically when a CO2 sensor (eBus, up to 4) or humidity sensor is connected to the unit. |
 
 All names default to Dutch and can be changed in the plugin settings. Each field has an English description.
 
@@ -88,13 +91,33 @@ You can now control the unit in the Brink Home portal and app, and the plugin ca
 3. Adjust names if you like, save, and **restart Homebridge**.
 4. The fan, sensors and filter tiles appear in the Home app automatically (they are on the Homebridge bridge).
 5. The **level picker** is a separate accessory, like a TV. Add it in the Home app: **+ > Add Accessory > More options**, pick **WTW stand**, and enter the Homebridge setup code.
-6. In the Home app, open **WTW filter** and **WTW storing** and turn on **notifications**.
+6. Turn on notifications for **WTW filter vervangen** and **WTW storing** (see [Notifications](#notifications)).
+
+## Notifications
+
+The Home app only sends a notification when a sensor changes, and only if you turn it on per sensor. Do this once:
+
+1. In the Home app, open the tile **WTW temperatuur** (or **WTW** if you use the fan tile).
+2. Tap the sensor **WTW filter vervangen**, then the **gear** (settings).
+3. Turn on **Notifications** and choose **Opened**. Optionally limit it to times or to when people are home.
+4. Do the same for **WTW storing**.
+
+What you get:
+
+- **Filter:** "WTW filter vervangen was opened" as soon as the unit reports a dirty filter. As long as the filter is not replaced, the sensor closes and opens again **once a day at 09:00**, so you get the message again every day. Change the hour with **Daily filter reminder (hour)** in the settings, or set it to -1 for no reminder. After replacing the filter, reset the filter counter on the unit; the sensor closes on the next refresh.
+- **Fault:** "WTW storing (blokkerend)" or "WTW storing (niet blokkerend)". Brink Home gives no error code; check the unit or the Brink Home portal for details.
+- **Bypass, pre-heater, CO2, humidity:** you can turn on notifications for these too, or use them in automations.
+
+## CO2
+
+Connect a Brink eBus CO2 sensor to the unit and it appears as **WTW CO2** in the Home app. With **Boost on high CO2** on (default), the plugin switches to **level 3** when CO2 rises above **1000 ppm** while the unit is in automatic mode, and back to **automatic** when it drops below **800 ppm**. If you pick another level yourself in the meantime, the plugin leaves it alone. Both limits can be changed in the settings.
 
 ## Automations
 
 - **Showering:** at 07:00 set **WTW** to 100 %, at 07:45 turn **WTW** off (= back to automatic).
 - **Humidity sensor:** any HomeKit humidity sensor works, for example the IKEA TIMMERFLOTTE (Matter). Automation: when humidity rises above 70 %, set **WTW** to 100 %; when it drops below 60 %, turn **WTW** off.
-- **Filter or fault:** let a lamp blink when **WTW filter** or **WTW storing** opens.
+- **Filter or fault:** let a lamp blink when **WTW filter vervangen** or **WTW storing** opens.
+- **Party:** pick **Party** in **WTW stand** from a scene, for example when guests arrive. It runs for the party duration set on the unit.
 
 Changes reach the unit through the Brink Home cloud and take about 15-30 seconds.
 
@@ -117,6 +140,8 @@ Units without an operating mode in Brink Home cannot be switched to automatic; t
 - **Login fails:** check that you can log in at [www.brink-home.com](https://www.brink-home.com) with the same e-mail and password.
 - **No systems found:** the unit is not added to your account yet (step 5), or it is offline (no globe symbol).
 - **New names do not show:** HomeKit keeps the names of accessories that are already added. Rename them in the Home app.
+- **New sensors or picker choices do not show:** close the Home app completely and open it again.
+- **No notification:** check that notifications are on for that sensor in the Home app. A notification only comes when the sensor opens; if it was already open, the next one comes with the daily reminder.
 
 The Brink Home API is not officially documented by Brink. The login flow is based on the [samuolis/brink](https://github.com/samuolis/brink) Home Assistant integration (MIT).
 
