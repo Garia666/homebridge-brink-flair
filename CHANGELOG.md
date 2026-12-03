@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.1.4
+- Home app now shows the sensor names from the settings (outdoor air, supply air, filter, fault) instead of the tile name (#2).
+
 ## 1.1.3
 - Package metadata update; no functional changes.
 
